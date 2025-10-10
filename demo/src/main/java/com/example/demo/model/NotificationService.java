@@ -1,9 +1,9 @@
 package com.example.demo.model;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public interface NotificationService {
-    public void EmailService();
-
-    public void SmsService();
-
+    void sendMessage(String message);
 
 }

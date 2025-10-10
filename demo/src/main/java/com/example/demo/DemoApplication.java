@@ -1,6 +1,8 @@
 package com.example.demo;
 
 import com.example.demo.model.Car;
+import com.example.demo.model.NotificationService;
+import com.example.demo.service.PaymentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -22,11 +24,21 @@ public class DemoApplication  {
 	}
 
 //	public v/
+//	@Bean
+//	public CommandLineRunner run(ApplicationContext context){
+//		return args -> {
+//			Car car = context.getBean(Car.class);
+//					car.StartCar();
+//		};
+//	}
 	@Bean
 	public CommandLineRunner run(ApplicationContext context){
-		return args -> {
-			Car car = context.getBean(Car.class);
-					car.StartCar();
+		return args ->{
+//			NotificationService notificationService = context.getBean(NotificationService.class);
+//			notificationService.sendMessage("Hello from spring");
+            PaymentService paymentService = context.getBean(PaymentService.class);
+            paymentService.processPayment();
 		};
+
 	}
 }
